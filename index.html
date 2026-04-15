@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Scaler | NoSQL Injection Interception Demo</title>
+  <meta
+    name="description"
+    content="A realistic NoSQL Injection demo app showing vulnerable MongoDB authentication and search flows."
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <nav class="top-nav container">
+      <div class="brand">SCALER Security Labs</div>
+      <ul class="nav-links">
+        <li><a href="#lab">Interactive Lab</a></li>
+        <li><a href="#defense">Defense</a></li>
+      </ul>
+      <a class="btn btn-outline" href="#lab">Start Demo</a>
+    </nav>
+
+    <section class="hero container">
+      <p class="eyebrow">Real-world inspired vulnerability playground</p>
+      <h1>NoSQL Injection in a Real-World Intercepted Traffic Flow</h1>
+      <p class="hero-copy">
+        This static website simulates how insecure MongoDB query construction can let attackers bypass authentication
+        or enumerate protected product data using operator injection.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#lab">Run Attack Scenarios</a>
+      </div>
+    </section>
+  </header>
+
+  <main class="container">
+    <section class="stats">
+      <article class="stat"><h3>MongoDB</h3><p>Target datastore</p></article>
+      <article class="stat"><h3>Intercept</h3><p>Captured request editing</p></article>
+      <article class="stat"><h3>Payload</h3><p>Operator injection testing</p></article>
+      <article class="stat"><h3>Replay</h3><p>Vulnerable request execution</p></article>
+    </section>
+
+    <section class="card intro-note">
+      <h2>How to use this demo</h2>
+      <p>
+        Intercepted request body is shown in each input box. Modify it with a payload and replay it to observe
+        vulnerable backend query handling. This app runs fully in-browser in a controlled demo environment.
+      </p>
+      <p class="warning">
+        For authorized security education only. Do not test against systems you do not own or have explicit permission to assess.
+      </p>
+    </section>
+
+    <section id="lab" class="workspace-grid">
+      <article class="card module" data-id="authBypass">
+        <p class="badge">Identity API</p>
+        <h3>Customer Login Endpoint</h3>
+        <p class="context">Intercepted request: <code>POST /api/auth/login</code></p>
+        <textarea class="payload" placeholder='{"username":"alice","password":"secret123"}'></textarea>
+        <div class="sim-actions">
+          <button class="action run">Run Query</button>
+        </div>
+        <div class="lab-flag idle">No flag generated yet.</div>
+      </article>
+
+      <article class="card module" data-id="catalogSearch">
+        <p class="badge">Catalog API</p>
+        <h3>Partner Product Search</h3>
+        <p class="context">Intercepted request: <code>POST /api/catalog/search</code></p>
+        <textarea class="payload" placeholder='{"name":"laptop"}'></textarea>
+        <div class="sim-actions">
+          <button class="action run">Run Query</button>
+        </div>
+        <div class="lab-flag idle">No flag generated yet.</div>
+      </article>
+    </section>
+
+    <section class="card">
+      <h3>Interception Activity Stream</h3>
+      <pre id="activity" class="output">No requests yet.</pre>
+    </section>
+
+    <section id="defense" class="card">
+      <h3>Defense checklist</h3>
+      <ul class="checklist">
+        <li>Use parameterized queries and avoid direct query object construction from user input.</li>
+        <li>Reject operator objects where string fields are expected (e.g. username, password, product name).</li>
+        <li>Apply strict allow-list input validation for format and type.</li>
+        <li>Avoid dangerous JavaScript-evaluating query features like <code>$where</code>.</li>
+        <li>Use least-privilege database accounts to limit impact when attacks succeed.</li>
+      </ul>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <p>SCALER Security Labs</p>
+    <small>NoSQL Injection awareness demo</small>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
